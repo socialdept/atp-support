@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | PLC Fallback Directory
+    |--------------------------------------------------------------------------
+    |
+    | A second PLC directory, asked only when the first answers that it does
+    | not know the DID. Useful when `plc_directory` points at a local test
+    | network but identities from the main network still need resolving.
+    |
+    */
+
+    'plc_fallback_directory' => env('ATP_PLC_FALLBACK_DIRECTORY'),
+
+    /*
+    |--------------------------------------------------------------------------
     | PDS Endpoint
     |--------------------------------------------------------------------------
     |
