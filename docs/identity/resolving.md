@@ -66,7 +66,7 @@ Resolver::handleToDidViaXrpc('alice.bsky.social');
 
 ## How DIDs resolve
 
-`did:plc` identifiers are fetched from `plc_directory`. `did:web` identifiers are fetched from `https://{domain}/.well-known/did.json`, or from `https://{domain}/{path}/did.json` when the DID carries a path. Any other method throws, unless you [register a resolver](custom-resolvers.md) for it.
+`did:plc` identifiers are fetched from `plc_directory`, then from `plc_fallback_directory` when one is set and the first answers 404. `did:web` identifiers are fetched from `https://{domain}/.well-known/did.json`, or from `https://{domain}/{path}/did.json` when the DID carries a path. Any other method throws, unless you [register a resolver](custom-resolvers.md) for it.
 
 ## Exceptions
 

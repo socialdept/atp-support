@@ -21,6 +21,7 @@ All shared AT Protocol settings live in `config/atp-support.php`:
 ```php
 return [
     'plc_directory' => env('ATP_PLC_DIRECTORY', 'https://plc.directory'),
+    'plc_fallback_directory' => env('ATP_PLC_FALLBACK_DIRECTORY'),
     'pds_endpoint' => env('ATP_PDS_ENDPOINT', 'https://bsky.social'),
     'public_api' => env('ATP_PUBLIC_API', 'https://public.api.bsky.app'),
     'timeout' => env('ATP_RESOLVER_TIMEOUT', 5),
@@ -48,6 +49,7 @@ return [
 ```
 
 - `plc_directory` is where `did:plc` identifiers are resolved.
+- `plc_fallback_directory` is asked when `plc_directory` answers 404 for a DID. Leave it empty to turn it off. It lets an app pointed at a local test network still resolve identities from the main network.
 - `pds_endpoint` is the server the `xrpc` handle resolution method asks.
 - `public_api` is not used by this package. Other `atp-*` packages read it from this config.
 - `microcosm` sets the [Microcosm](../microcosm/README.md) base URLs and request timeouts.
